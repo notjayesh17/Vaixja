@@ -1,0 +1,372 @@
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --vx-bg: #0B0D17;
+  --vx-surface: #141829;
+  --vx-surface-elevated: #1B2038;
+  --vx-surface-highlight: #242A4A;
+  --vx-border: #2A3052;
+  --vx-text-primary: #EEF0FF;
+  --vx-text-secondary: #9AA3C7;
+  --vx-text-disabled: #5C6489;
+  --vx-primary: #7C5CFF;
+  --vx-primary-soft: #A78BFA;
+  --vx-accent: #22D3EE;
+  --vx-success: #34D399;
+  --vx-warning: #FBBF24;
+  --vx-danger: #F87171;
+  --vx-info: #60A5FA;
+  --vx-grad-start: #7C5CFF;
+  --vx-grad-end: #22D3EE;
+  --vx-brand-gradient: linear-gradient(135deg, #7C5CFF 0%, #22D3EE 100%);
+  --vx-glow: rgba(124, 92, 255, 0.25);
+  --vx-primary-alpha-12: rgba(124, 92, 255, 0.14);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: var(--vx-bg);
+    color: var(--vx-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.vx-bg { background-color: var(--vx-bg); }
+.vx-surface { background-color: var(--vx-surface); }
+.vx-surface-elevated { background-color: var(--vx-surface-elevated); }
+.vx-surface-highlight { background-color: var(--vx-surface-highlight); }
+.vx-border { border-color: var(--vx-border); }
+.vx-text-primary { color: var(--vx-text-primary); }
+.vx-text-secondary { color: var(--vx-text-secondary); }
+.vx-text-disabled { color: var(--vx-text-disabled); }
+.vx-text-accent { color: var(--vx-accent); }
+.vx-text-primary-brand { color: var(--vx-primary); }
+.vx-text-success { color: var(--vx-success); }
+.vx-text-warning { color: var(--vx-warning); }
+.vx-text-danger { color: var(--vx-danger); }
+.vx-text-info { color: var(--vx-info); }
+.vx-brand-gradient { background-image: var(--vx-brand-gradient); }
+.vx-glow { box-shadow: 0 0 24px var(--vx-glow); }
+
+.dark .vx-card {
+  background: linear-gradient(180deg, rgba(27, 32, 56, 0.52) 0%, var(--vx-surface) 100%);
+  border: 1px solid var(--vx-border);
+  border-radius: 20px;
+}
+
+.vx-card {
+  background-color: var(--vx-surface);
+  border: 1px solid var(--vx-border);
+  border-radius: 20px;
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.vx-btn-press {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vx-btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.vx-input {
+  background-color: var(--vx-surface-elevated);
+  color: var(--vx-text-primary);
+  border: 1px solid var(--vx-border);
+  border-radius: 14px;
+  transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vx-input::placeholder {
+  color: var(--vx-text-disabled);
+}
+
+.vx-input:focus {
+  outline: none;
+  border-color: var(--vx-primary);
+  box-shadow: 0 0 0 3px var(--vx-glow);
+}
+
+/* Keyframe Animations */
+@keyframes vx-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vx-page-enter {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes vx-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes vx-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes vx-glow-pulse {
+  0%, 100% { box-shadow: 0 0 22px var(--vx-glow); }
+  50% { box-shadow: 0 0 40px var(--vx-glow), 0 0 12px var(--vx-accent); }
+}
+
+@keyframes vx-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes vx-flicker {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.09) rotate(-3deg); opacity: 0.9; }
+}
+
+@keyframes vx-pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.52; }
+}
+
+@keyframes vx-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vx-eq-bar {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes vx-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+@keyframes vx-splash-wipe {
+  0% { opacity: 0; transform: scale(0.88); }
+  35% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+
+.vx-animate-page {
+  animation: vx-page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.vx-animate-stagger {
+  animation: vx-fade-up 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vx-animate-sheet {
+  animation: vx-sheet-up 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.vx-animate-float {
+  animation: vx-float 3s ease-in-out infinite;
+}
+
+.vx-animate-glow-pulse {
+  animation: vx-glow-pulse 4s ease-in-out infinite;
+}
+
+.vx-animate-hero-bg {
+  background-size: 200% 200%;
+  animation: vx-gradient-shift 12s ease infinite;
+}
+
+.vx-animate-flicker {
+  animation: vx-flicker 2.2s ease-in-out infinite;
+}
+
+.vx-animate-today-pulse {
+  animation: vx-pulse-soft 2.2s ease-in-out infinite;
+}
+
+.vx-animate-spin-slow {
+  animation: vx-spin-slow 12s linear infinite;
+}
+
+.vx-animate-shake {
+  animation: vx-shake 260ms ease-in-out;
+}
+
+.vx-animate-splash {
+  animation: vx-splash-wipe 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes vx-check-draw {
+  from { stroke-dashoffset: 32; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes vx-pin-fill {
+  0% { transform: scale(0.5); opacity: 0.4; }
+  65% { transform: scale(1.22); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes vx-warning-pulse {
+  0%, 100% { border-color: var(--vx-warning); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.15); }
+  50% { border-color: var(--vx-warning); box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2); }
+}
+
+@keyframes vx-tree-expand {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.vx-check-draw {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 32;
+  animation: vx-check-draw 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vx-pin-fill {
+  animation: vx-pin-fill 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.vx-warning-pulse {
+  animation: vx-warning-pulse 1.8s ease-in-out 2;
+}
+
+.vx-tree-expand {
+  animation: vx-tree-expand 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vx-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--vx-surface-elevated) 25%,
+    var(--vx-surface-highlight) 50%,
+    var(--vx-surface-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: vx-shimmer 1.6s ease-in-out infinite;
+}
+
+.vx-flip-scene {
+  perspective: 1100px;
+}
+
+.vx-flip-card {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.vx-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.vx-flip-face {
+  backface-visibility: hidden;
+}
+
+.vx-flip-back {
+  transform: rotateY(180deg);
+}
+
+.vx-eq-bar {
+  transform-origin: bottom;
+  animation: vx-eq-bar 0.72s ease-in-out infinite;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Reduced motion overrides */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbars for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--vx-border);
+  border-radius: 999px;
+}

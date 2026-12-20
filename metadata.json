@@ -1,0 +1,6 @@
+{
+  "name": "VAIXJA",
+  "description": "An offline-first study management app with local SQLite storage, spaced repetition, focus timer, notes, PDF library, analytics, and local music playback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
